@@ -41,7 +41,7 @@ app/
   components/     admin/Page.vue wraps each admin screen (panel + title bar),
                   admin/ReferenceTable.vue is the killers / maps / mates / events editor,
                   admin/GameForm.vue adds and edits games, admin/Choice.vue + Tags.vue are its
-                  one-tap inputs
+                  one-tap inputs, admin/GameResult.vue shows how a game ended
   composables/    useAdminReference() (the four lists with usage counts, shared cache)
   utils/          gameDraft.ts: the game form's state and its conversions to and from the API
   middleware/     admin.ts (protects /admin), guest.ts (keeps logged-in visitors off /login)
@@ -53,6 +53,7 @@ server/
                   admin/[list]/... edits killers, maps, mates, events (server/utils/reference.ts)
                   admin/games/... list (filters + pages), CSV export, add, edit, delete
                   (server/utils/gameList.ts, game.ts)
+                  admin/dashboard.get.ts: today's session and the last games
   db/             client.ts (useDb()), schema.ts (tables)
   utils/          auto-imported helpers: password hashing, sessions, requireAdmin()
 drizzle/          generated migrations (committed, never edited by hand)
