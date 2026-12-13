@@ -52,19 +52,7 @@
         </template>
 
         <template #result-cell="{ row }">
-          <div class="flex items-center gap-2 whitespace-nowrap">
-            <template v-if="row.original.mode === '2v8_killer'">
-              {{ survivorCount(row.original.mode) - row.original.escapes }} tués
-            </template>
-            <template v-else>
-              <UBadge
-                :label="row.original.sawEscaped ? (row.original.hatchEscape ? 'Sorti (trappe)' : 'Sorti') : 'Mort'"
-                :color="row.original.sawEscaped ? 'success' : 'error'"
-                variant="subtle"
-              />
-              <span class="text-muted text-xs">{{ row.original.escapes }}/{{ survivorCount(row.original.mode) }} sorties</span>
-            </template>
-          </div>
+          <AdminGameResult :game="row.original" />
         </template>
 
         <template #fun-cell="{ row }">
@@ -111,7 +99,6 @@
 import type { TableColumn } from '@nuxt/ui'
 import { formatDateTime } from '#shared/dates'
 import { GAME_MODES, type Fun, type GameMode } from '#shared/enums'
-import { survivorCount } from '#shared/game'
 import { FUN_LABELS, GAME_MODE_LABELS, PARTY_SIZE_LABELS } from '#shared/labels'
 
 const route = useRoute()
